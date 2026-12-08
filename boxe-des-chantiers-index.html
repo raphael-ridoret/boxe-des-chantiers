@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxe des Chantiers, boxe anglaise sur l'île de Nantes</title>
+<meta name="description" content="Club de boxe anglaise loisir sur l'île de Nantes. Premier cours offert, gants prêtés, aucun combat obligatoire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=League+Gothic&family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.pexels.com">
+<style>
+  :root{
+    --papier:#f3d33a; --encre:#000; --rouge:#d7261e; --blanc:#fff; --gris:#e9e6df; --acier:#2d3a44;
+    --slab:"Alfa Slab One",Georgia,serif;
+    --text:"Libre Franklin",system-ui,sans-serif;
+    --gothic:"League Gothic","Arial Narrow",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--text);font-size:1.125rem;line-height:1.55;color:var(--encre);background:var(--blanc)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rouge);outline-offset:3px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
+
+  .demo{background:var(--encre);color:var(--blanc);font-size:.92rem;text-align:center;padding:.55rem 1rem}
+  .demo a{font-weight:700}
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.5rem;max-width:1140px;margin:0 auto}
+  .logo{font-family:var(--slab);font-size:1.35rem;text-decoration:none;line-height:1}
+  .top nav{display:flex;gap:1.4rem;align-items:center;font-weight:600;font-size:1rem}
+  .top nav a{text-decoration:none}
+  .top nav a:not(.btn):hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+  .btn{display:inline-block;background:var(--rouge);color:var(--blanc);font-weight:800;text-transform:none;text-decoration:none;padding:.95rem 1.4rem;border:3px solid var(--encre);min-height:48px}
+  .btn:hover{background:var(--encre)}
+  .btn--small{padding:.55rem .9rem;font-size:.95rem}
+
+  /* L'affiche */
+  .poster{background:var(--papier);position:relative;overflow:hidden;border-top:3px solid var(--encre);border-bottom:3px solid var(--encre)}
+  .poster-inner{position:relative;max-width:1140px;margin:0 auto;padding:2.2rem 1.5rem 3rem;display:grid;grid-template-columns:1.25fr 1fr;gap:2.5rem;align-items:end}
+  .billing{font-family:var(--gothic);font-size:1.5rem;line-height:1.1;letter-spacing:.03em;border-top:3px solid var(--encre);border-bottom:3px solid var(--encre);padding:.4rem 0 .3rem;margin:0 0 1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+  /* Photos imprimées comme sur l'affiche : une encre (noir) sur le papier jaune ou rouge */
+  .print{margin:0;background:var(--papier);border:3px solid var(--encre);isolation:isolate}
+  .print img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.3) brightness(1.2);mix-blend-mode:multiply}
+  .print--rouge{background:var(--rouge)}
+  .print--rouge img{filter:grayscale(1) contrast(1.2) brightness(1.4)}
+  .print figcaption{font-size:.95rem;font-weight:600;padding:.5rem .7rem;border-top:3px solid var(--encre);background:var(--blanc);color:var(--encre)}
+  .poster-side{position:relative}
+  .poster-side .print{width:72%;margin-left:auto;transform:rotate(-2deg)}
+  .poster-side .card{position:relative;margin-top:-2.2rem}
+  h1{font-family:var(--slab);font-weight:400;font-size:clamp(3.4rem,10vw,8.6rem);line-height:.86;margin:0;letter-spacing:-.01em}
+  h1 .red{color:var(--rouge);display:block}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;margin:1.8rem 0 1.4rem;max-width:560px}
+  .vs div{font-family:var(--gothic);font-weight:400;font-size:clamp(2rem,4.2vw,3.1rem);line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+  .vs div:last-child{text-align:right}
+  .vs span{font-family:var(--slab);font-size:1.8rem;background:var(--encre);color:var(--papier);width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:50%}
+  .terms{margin:0 0 1.6rem;font-size:1.2rem;max-width:36ch;font-weight:500}
+  .terms b{font-weight:800}
+
+  .card{background:var(--blanc);border:3px solid var(--encre);transform:rotate(1.5deg);box-shadow:10px 10px 0 var(--encre);padding:1.4rem 1.5rem}
+  .card h2{font-family:var(--slab);font-weight:400;font-size:1.7rem;margin:0 0 .8rem;line-height:1}
+  .card table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .card td{padding:.55rem 0;border-top:2px solid var(--encre);vertical-align:top}
+  .card td:first-child{font-weight:800;width:5.5rem}
+  .card td:nth-child(2){font-weight:800;white-space:nowrap;padding-right:.8rem}
+  .card .beg{background:var(--papier)}
+  .card .beg td{padding-left:.4rem;padding-right:.4rem}
+
+  .stamp{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) .3s both}
+  @keyframes stamp{from{transform:scale(1.35);opacity:0}to{transform:scale(1);opacity:1}}
+
+  section{padding:5rem 0;scroll-margin-top:1rem}
+  h2.big{font-family:var(--slab);font-weight:400;font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:.95;margin:0 0 1.3rem;max-width:15ch}
+  p{margin:0 0 1rem;max-width:62ch}
+
+  /* Rounds */
+  .rounds{background:var(--encre);color:var(--blanc)}
+  .rounds .intro{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:2.5rem}
+  .rounds .print{margin-top:1.6rem;border-color:var(--papier)}
+  .round-list small{font-family:var(--gothic);font-size:1.6rem;letter-spacing:.02em;line-height:1}
+  .round-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--papier)}
+  .round-list li{padding:1.3rem 1.2rem 0 0;border-right:1px solid rgba(255,255,255,.25);margin-right:1.2rem}
+  .round-list li:last-child{border-right:0;margin-right:0}
+  .round-list b{display:block;font-family:var(--slab);font-weight:400;color:var(--papier);font-size:1.4rem;line-height:1.1;margin-bottom:.5rem}
+  .round-list small{display:block;color:#bdbdbd;margin-bottom:.3rem}
+
+  /* Catégories */
+  .weights .grid{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--encre);margin-top:2rem}
+  .weight{padding:1.6rem 1.5rem;border-right:3px solid var(--encre)}
+  .weight:last-child{border-right:0}
+  .weight .cat{font-weight:800;font-size:.95rem;border-bottom:2px solid var(--encre);padding-bottom:.4rem;margin-bottom:1rem}
+  .weight h3{font-family:var(--slab);font-weight:400;font-size:1.7rem;margin:0 0 .3rem;line-height:1}
+  .weight .price{font-family:var(--gothic);font-weight:400;font-size:5.4rem;line-height:.95;margin:1rem 0 .2rem}
+  .weight .price small{font-family:var(--text);font-size:1rem;font-weight:500}
+  .weight--hot{background:var(--papier)}
+  .weights .after{margin-top:1.5rem}
+
+  /* FAQ */
+  .faq{background:var(--gris)}
+  details{border-top:3px solid var(--encre);max-width:780px}
+  details:last-of-type{border-bottom:3px solid var(--encre)}
+  summary{cursor:pointer;list-style:none;padding:1.1rem 3rem 1.1rem 0;font-weight:800;font-size:1.3rem;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--slab);position:absolute;right:.3rem;top:.75rem;font-size:1.8rem;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding-bottom:1rem}
+
+  /* Coachs */
+  .coaches .grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+  .coach{display:grid;grid-template-columns:150px 1fr;gap:1.3rem;align-items:start}
+  .coach .print{width:150px}
+  .coach h3{font-family:var(--slab);font-weight:400;font-size:1.5rem;margin:0}
+  .coach .role{font-weight:700;margin:.1rem 0 .6rem}
+  .coach blockquote{margin:0;font-size:1.05rem}
+
+  /* Accès */
+  .access{background:var(--papier);border-top:3px solid var(--encre)}
+  .access .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem;grid-template-areas:"text list" "photo list";align-items:start}
+  .access .text{grid-area:text}
+  .access ul{grid-area:list}
+  .access .print{grid-area:photo;background:var(--blanc)}
+  .access ul{padding-left:1.2rem;margin:0}
+  .access li{margin-bottom:.6rem}
+
+  .end{background:var(--rouge);color:var(--blanc);border-top:3px solid var(--encre)}
+  .end h2.big{max-width:none;font-size:clamp(3rem,9vw,7rem)}
+  .end .btn{background:var(--blanc);color:var(--encre)}
+  .end .btn:hover{background:var(--papier)}
+
+  footer{padding:2.5rem 0 6rem;font-size:1rem}
+  footer p{max-width:72ch}
+
+  .sticky{display:none}
+
+  @media (max-width:860px){
+    .top nav{display:none}
+    .poster-inner{grid-template-columns:1fr;gap:2rem;padding-bottom:2.5rem}
+    .card{transform:none;box-shadow:6px 6px 0 var(--encre)}
+    .poster-side .print{width:68%}
+    .poster-side .card{margin-top:-1.6rem}
+    .coach{grid-template-columns:120px 1fr}
+    .coach .print{width:120px}
+    .access .grid{grid-template-columns:1fr;grid-template-areas:"text" "list" "photo"}
+    .rounds .intro{grid-template-columns:1fr;gap:1rem}
+    .round-list{grid-template-columns:1fr 1fr;row-gap:1.6rem}
+    .round-list li:nth-child(2){border-right:0;margin-right:0}
+    .weights .grid{grid-template-columns:1fr}
+    .weight{border-right:0;border-bottom:3px solid var(--encre)}
+    .weight:last-child{border-bottom:0}
+    .coaches .grid{grid-template-columns:1fr}
+    section{padding:3.6rem 0}
+    .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--encre)}
+    .sticky .btn{display:block;text-align:center;border-color:var(--papier)}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Site d'exemple fait par Raphael Ridoret, à Rezé. Le club est inventé, votre association non. <a href="mailto:raphael.ridoret.contact@gmail.com?subject=Un%20site%20pour%20notre%20association">Me demander le même</a></div>
+
+<header class="top">
+  <a class="logo" href="#">Boxe des Chantiers</a>
+  <nav aria-label="Menu">
+    <a href="#premier-cours">Premier cours</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#questions">Questions</a>
+    <a href="#acces">Venir</a>
+    <a class="btn btn--small" href="#essai">Réserver mon cours d'essai</a>
+  </nav>
+</header>
+
+<main>
+<div class="poster">
+  <div class="poster-inner">
+    <div>
+      <p class="billing"><span>Île de Nantes</span><span>Saison 2026-2027</span><span>Hangar 14</span></p>
+      <h1>Boxe des <span class="red">Chantiers</span></h1>
+      <div class="vs" aria-label="Ce soir : vous contre votre premier cours">
+        <div>Vous</div><span>vs</span><div>Votre premier cours</div>
+      </div>
+      <p class="terms"><b>Premier cours offert, gants prêtés.</b> Boxe anglaise loisir dès 14 ans. Personne ne monte sur le ring s'il n'en a pas envie.</p>
+      <a class="btn" href="#essai">Réserver mon cours d'essai</a>
+    </div>
+
+    <div class="poster-side">
+    <figure class="print print--rouge">
+      <img src="https://images.pexels.com/photos/6296124/pexels-photo-6296124.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=480&amp;h=600" srcset="https://images.pexels.com/photos/6296124/pexels-photo-6296124.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=480&amp;h=600 480w, https://images.pexels.com/photos/6296124/pexels-photo-6296124.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=960&amp;h=1200 960w" sizes="(max-width:860px) 68vw, 330px" width="480" height="600" alt="De vieux gants de boxe en cuir, suspendus par leurs lacets dans une salle.">
+    </figure>
+    <aside class="card stamp" aria-labelledby="prog">
+      <h2 id="prog">Au programme cette semaine</h2>
+      <table>
+        <tr class="beg"><td>Mardi</td><td>18h30</td><td>Grands débutants, gants prêtés</td></tr>
+        <tr><td>Mardi</td><td>20h00</td><td>Tous niveaux, technique au sac</td></tr>
+        <tr><td>Jeudi</td><td>19h00</td><td>Aérobox, sans aucun contact</td></tr>
+        <tr><td>Samedi</td><td>10h30</td><td>Jeunes 14-17 ans</td></tr>
+      </table>
+    </aside>
+    </div>
+  </div>
+</div>
+
+<section class="rounds" id="premier-cours">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="big">Ton premier cours, en quatre rounds</h2>
+      <div>
+        <p>La moitié des adhérents n'avait jamais enfilé de gants avant de pousser la porte du Hangar 14. Le premier soir, personne ne te frappe et personne ne te regarde : tout le monde est trop occupé à souffler.</p>
+        <figure class="print print--rouge">
+          <img src="https://images.pexels.com/photos/4790417/pexels-photo-4790417.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=700&amp;h=394" srcset="https://images.pexels.com/photos/4790417/pexels-photo-4790417.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=700&amp;h=394 700w, https://images.pexels.com/photos/4790417/pexels-photo-4790417.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=1400&amp;h=788 1400w" sizes="(max-width:860px) 92vw, 520px" width="700" height="394" loading="lazy" alt="Un boxeur assis sur un banc enroule une bande noire autour de sa main avant l'entraînement.">
+        </figure>
+      </div>
+    </div>
+    <ol class="round-list">
+      <li><small>18h20</small><b>Round 1 : l'accueil</b>Nadia te prête des gants et des bandes, et te montre où te changer.</li>
+      <li><small>18h30</small><b>Round 2 : la corde</b>Dix minutes de corde à sauter et de déplacements. On commence tous en se prenant les pieds dedans.</li>
+      <li><small>18h45</small><b>Round 3 : le sac</b>Garde, direct, crochet. Tu tapes dans le sac, jamais sur quelqu'un.</li>
+      <li><small>19h45</small><b>Round 4 : le retour au calme</b>Étirements, puis un verre d'eau et quelques mots avec les autres. Tu décides ensuite si tu reviens.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="weights" id="tarifs">
+  <div class="wrap">
+    <h2 class="big">Choisis ta catégorie</h2>
+    <p>Pour la saison entière, licence et assurance comprises. Paiement en trois fois possible.</p>
+    <div class="grid">
+      <div class="weight"><p class="cat">Poids plume</p><h3>Jeunes</h3><p>14 à 17 ans, le samedi matin</p><p class="price">110 € <small>la saison</small></p></div>
+      <div class="weight weight--hot"><p class="cat">Poids moyen, le plus choisi</p><h3>Adultes loisir</h3><p>Tous les créneaux du mardi et l'aérobox</p><p class="price">165 € <small>la saison</small></p></div>
+      <div class="weight"><p class="cat">Poids lourd</p><h3>Compétition</h3><p>Entraînements en plus et galas amateurs</p><p class="price">210 € <small>la saison</small></p></div>
+    </div>
+    <p class="after">Tu dois acheter tes propres gants après le premier mois, environ 35 € en magasin de sport. Si le prix bloque, parle-en à Nadia : le club en a quelques paires à céder.</p>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap">
+    <h2 class="big">Ce qu'on nous demande avant de venir</h2>
+    <details><summary>Est-ce que je vais prendre des coups ?</summary><p>Non. En loisir, on frappe dans les sacs et les pattes d'ours. Les échanges entre boxeurs viennent plus tard, seulement si tu le demandes, avec casque et protège-dents.</p></details>
+    <details><summary>Je ne suis pas sportif du tout, c'est possible ?</summary><p>C'est le cas de beaucoup de nouveaux. Chacun va à son rythme, et les coachs adaptent les exercices dès le premier soir.</p></details>
+    <details><summary>Y a-t-il des filles dans le club ?</summary><p>Oui, environ un tiers des adhérents. L'aérobox du jeudi est d'ailleurs le créneau le plus mixte.</p></details>
+    <details><summary>Faut-il un certificat médical ?</summary><p>Pas pour le cours d'essai. Pour la licence, on t'explique ce qui est demandé selon ton âge au moment de l'inscription.</p></details>
+    <details><summary>Que dois-je apporter ?</summary><p>Une tenue de sport, des baskets propres et une bouteille d'eau. Gants et bandes sont prêtés le premier mois.</p></details>
+  </div>
+</section>
+
+<section class="coaches" id="coachs">
+  <div class="wrap">
+    <h2 class="big">Ceux qui t'entraînent</h2>
+    <div class="grid">
+      <div class="coach"><figure class="print"><img src="https://images.pexels.com/photos/9944002/pexels-photo-9944002.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=300&amp;h=375" srcset="https://images.pexels.com/photos/9944002/pexels-photo-9944002.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=300&amp;h=375 300w, https://images.pexels.com/photos/9944002/pexels-photo-9944002.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=480&amp;h=600 480w" sizes="150px" width="300" height="375" loading="lazy" alt="Un poing entouré d'une bande de boxe blanche, prêt pour l'échauffement."></figure><div><h3>Nadia</h3><p class="role">Coach loisir et aérobox</p><blockquote>« Je retiens le prénom de chaque nouveau dès le premier soir. C'est ma règle. »</blockquote></div></div>
+      <div class="coach"><figure class="print"><img src="https://images.pexels.com/photos/6296115/pexels-photo-6296115.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=300&amp;h=375" srcset="https://images.pexels.com/photos/6296115/pexels-photo-6296115.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=300&amp;h=375 300w, https://images.pexels.com/photos/6296115/pexels-photo-6296115.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=480&amp;h=600 480w" sizes="150px" width="300" height="375" loading="lazy" alt="Des pattes d'ours et des boucliers de frappe rangés sur une étagère de salle de boxe."></figure><div><h3>Thierry</h3><p class="role">Coach jeunes et compétition</p><blockquote>« J'ai commencé à 34 ans. Il n'y a pas d'âge pour apprendre à se tenir debout. »</blockquote></div></div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:1rem">Photos d'illustration. Sur le vrai site d'un club, ici viennent de vraies photos des coachs.</p>
+  </div>
+</section>
+
+<section class="access" id="acces">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 class="big">Le Hangar 14, sur l'île</h2>
+      <p>Au bout du quai, entre les anciennes grues des chantiers navals. La porte rouge, sous l'enseigne.</p>
+    </div>
+    <figure class="print">
+      <img src="https://images.pexels.com/photos/9221400/pexels-photo-9221400.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=600&amp;h=400" srcset="https://images.pexels.com/photos/9221400/pexels-photo-9221400.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=600&amp;h=400 600w, https://images.pexels.com/photos/9221400/pexels-photo-9221400.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=1200&amp;h=800 1200w" sizes="(max-width:860px) 92vw, 520px" width="600" height="400" loading="lazy" alt="La longue façade des anciens Ateliers et Chantiers de Nantes, sur l'île de Nantes, devant une grande esplanade.">
+      <figcaption>Sur l'île, les anciens Ateliers et Chantiers de Nantes.</figcaption>
+    </figure>
+    <ul>
+      <li>En tramway ou en busway, puis dix minutes à pied le long de la Loire.</li>
+      <li>À vélo par les quais, il y a de quoi attacher son vélo devant le hangar.</li>
+      <li>Douches et vestiaires sur place, casiers avec cadenas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="end" id="essai">
+  <div class="wrap">
+    <h2 class="big">Premier round mardi ?</h2>
+    <p>Envoie ton prénom et le créneau qui te tente. Nadia te répond dans la soirée, et tu ne paies rien avant ta deuxième semaine.</p>
+    <a class="btn" href="mailto:contact@boxedeschantiers.example?subject=Cours%20d'essai">Réserver mon cours d'essai</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Club fictif, site de démonstration.</strong> La Boxe des Chantiers, le Hangar 14, Nadia et Thierry n'existent pas : ce site montre ce que peut devenir celui d'un club de Nantes ou de Rezé. Les photos sont des photos d'illustration libres de droits (Pexels) : sur le vrai site, ce sont celles du club.</p>
+    <p>Conçu et codé par Raphael Ridoret. Une association à présenter ? <a href="mailto:raphael.ridoret.contact@gmail.com">raphael.ridoret.contact@gmail.com</a></p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn" href="#essai">Réserver mon cours d'essai</a></div>
+</body>
+</html>
